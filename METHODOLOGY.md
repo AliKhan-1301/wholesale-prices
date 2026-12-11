@@ -184,6 +184,51 @@ reported; a gap after that stops the run.
 built from the API documentation and tested on synthetic data, including both daylight-saving days. Its first
 real run is in GitHub Actions. Until that run is checked, the ERCOT series is not part of the dataset.
 
+## Cross-checks against independent figures
+
+`python -m checks.cross_check` recomputes these from the cached raw data. The published figures it compares
+against are typed into the script, with their sources.
+
+**Japan, against METI.** METI's market surveillance commission publishes the fiscal-year average JEPX system
+price (simple average of all half-hours). Our simple average matches it to within 0.04 JPY/kWh in every year:
+
+| Fiscal year (Apr-Mar) | METI | Ours, simple | Ours, volume-weighted |
+|---|---|---|---|
+| 2019 | 7.9 | 7.93 | 8.03 |
+| 2020 | 11.2 | 11.21 | 11.47 |
+| 2021 | 13.5 | 13.46 | 13.57 |
+| 2022 | 20.4 | 20.41 | 20.73 |
+| 2023 | 10.7 | 10.74 | 10.79 |
+
+So the jump from about €60/MWh in mid-2021 to €130-200/MWh through 2022 is in the source data: the
+system price rose by half in yen as LNG import prices soared after Russia invaded Ukraine. January 2021
+(€490/MWh) is also real: a cold snap and LNG shortage pushed half-hourly prices up to 251 JPY/kWh.
+
+**Australia, against the AER.** The AER publishes volume-weighted average spot prices by region. By financial
+year, ours are 0-5% above the AER's, except FY2021-22, where they are 11-22% above. Quarter by quarter,
+FY2021-22 agrees to within 1.5% outside South Australia, and weighting the AER's own four quarters by demand
+reproduces our annual figures (NSW 159 vs our 160, QLD 201 vs 203). The gap is therefore in the AER's annual
+series for that year, most likely in how it treats the market suspension of June 2022. South Australia runs
+up to 7% above the AER in some quarters. Likely causes are the zero weight given to negative demand and the
+AER using a different demand measure; this is not yet resolved.
+
+**California, against CAISO's market monitor.** The Department of Market Monitoring (DMM) reports the
+load-weighted day-ahead price across the four DLAPs, the same measure as ours:
+
+| Period | DMM, USD/MWh | Ours |
+|---|---|---|
+| Q4 2024 | 44 | 43.6 |
+| Q2 2025 | 29 | 28.0 |
+| Q4 2025 | 42 | 41.0 |
+| April 2026 | 13.80 | 13.68 |
+| May 2026 | 14.98 | 15.12 |
+
+Ours runs up to $1 lower in some quarters, possibly because DMM includes load our TAC-area weights leave out
+(such as the Metropolitan Water District's pumping load).
+
+Türkiye is checked against EPİAŞ's own monthly averages (see above). India has no independent monthly
+series to check against beyond CERC itself. ERCOT has not been checked yet.
+
 ## Known limitations
 
 - Spot prices are what generators receive on the spot market. They are not consumer prices, which add

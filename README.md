@@ -44,6 +44,7 @@ python -m pipelines.jepx --start 2019-01
 python -m pipelines.cerc
 python -m pipelines.epias   # needs EPIAS_USERNAME and EPIAS_PASSWORD set
 python -m pipelines.caiso   # about 15 minutes; past months are read from data/archive/caiso
+python -m checks.cross_check   # compare with METI, AER and CAISO's market monitor
 python -m pipelines.ercot   # needs ERCOT_USERNAME, ERCOT_PASSWORD, ERCOT_SUBSCRIPTION_KEY; US IP addresses only
 ```
 
