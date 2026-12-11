@@ -52,7 +52,15 @@ def fetch_month(tgt: str, month: pd.Period, endpoint: str) -> dict:
         "startDate": f"{month.start_time:%Y-%m-%d}T00:00:00+03:00",
         "endDate": f"{month.end_time:%Y-%m-%d}T23:00:00+03:00",
     }
-    r = requests.post(f"{API}/{endpoint}", json=body, headers={"TGT": tgt}, timeout=120)
+    for attempt in range(4):  # the API sometimes stalls on long requests from abroad; a retry usually succeeds
+        try:
+            r = requests.post(f"{API}/{endpoint}", json=body, headers={"TGT": tgt}, timeout=180)
+            break
+        except (requests.ConnectionError, requests.Timeout) as e:
+            if attempt == 3:
+                raise
+            print(f"{endpoint} {month}: {type(e).__name__}, retrying in {30 * (attempt + 1)}s")
+            time.sleep(30 * (attempt + 1))
     r.raise_for_status()
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     path.write_text(r.text, encoding="utf-8")
