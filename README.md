@@ -72,4 +72,4 @@ Raw files are cached in `data/raw/` (not committed). A GitHub Action refreshes t
 See [METHODOLOGY.md](METHODOLOGY.md) for how prices are built and checked, and
 [AI_USAGE.md](AI_USAGE.md) for how AI tools were used and verified.
 
-Licence: code under [MIT](LICENSE). The data comes from AEMO, JEPX, CERC, EPİAŞ, California ISO, ERCOT and the ECB, keeps each source's own terms, and should be credited to the source; see [LICENSE](LICENSE). AEMO's and CERC's terms for republishing derived data are still being confirmed.
+Licence: code under [MIT](LICENSE). The data comes from AEMO, JEPX, CERC, EPİAŞ, California ISO, ERCOT and the ECB, keeps each source's own terms, and should be credited to the source; see [DATA_LICENSE.md](DATA_LICENSE.md). AEMO's and CERC's terms for republishing derived data are still being confirmed.

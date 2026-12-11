@@ -1,4 +1,4 @@
-The code in this repository is licensed under the MIT License below.
+MIT License below.
 
 The data in data/outputs and data/archive is derived from the sources listed after the licence, and is
 not covered by the MIT License. Each source's own terms apply; credit the source when you use it.
@@ -24,16 +24,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Data sources
-
-- Australia: Australian Energy Market Operator (AEMO), aemo.com.au. Reuse terms not yet confirmed.
-- Japan: Japan Electric Power Exchange (JEPX), jepx.jp.
-- India: Central Electricity Regulatory Commission (CERC), cercind.gov.in, market monitoring reports on the
-  Indian Energy Exchange. Reuse terms not yet confirmed.
-- Türkiye: EPİAŞ Transparency Platform, seffaflik.epias.com.tr. Content may be reproduced and used with
-  the source credited.
-- United States (California): California ISO OASIS, oasis.caiso.com. Materials may be used provided
-  notices are kept intact and the California ISO is credited.
-- United States (Texas): Electric Reliability Council of Texas (ERCOT), ercot.com.
-- Exchange rates: European Central Bank, ecb.europa.eu.
