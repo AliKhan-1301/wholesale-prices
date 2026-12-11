@@ -11,6 +11,8 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      HAS_ERCOT_ACCOUNT: ${{ secrets.ERCOT_SUBSCRIPTION_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,19 +21,32 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - run: python -m pipelines.aemo
+        id: aemo
+        continue-on-error: true
       - run: python -m pipelines.jepx
+        id: jepx
+        continue-on-error: true
       - run: python -m pipelines.cerc
+        id: cerc
+        continue-on-error: true
       - run: python -m pipelines.epias
+        id: epias
+        continue-on-error: true
         env:
           EPIAS_USERNAME: ${{ secrets.EPIAS_USERNAME }}
           EPIAS_PASSWORD: ${{ secrets.EPIAS_PASSWORD }}
       - run: python -m pipelines.caiso
+        id: caiso
+        continue-on-error: true
       - run: python -m pipelines.ercot
-        continue-on-error: true  # unverified until its first run; must not block the other markets
+        id: ercot
+        if: env.HAS_ERCOT_ACCOUNT == 'true'  # skipped until ERCOT API secrets are added
+        continue-on-error: true
         env:
           ERCOT_USERNAME: ${{ secrets.ERCOT_USERNAME }}
           ERCOT_PASSWORD: ${{ secrets.ERCOT_PASSWORD }}
           ERCOT_SUBSCRIPTION_KEY: ${{ secrets.ERCOT_SUBSCRIPTION_KEY }}
+      # Each market runs on its own: one failing source must not stop the others from being committed.
       - name: Commit updated outputs
         run: |
           git config user.name "github-actions"
@@ -39,3 +54,8 @@ jobs:
           git add data/outputs data/archive
           git diff --cached --quiet || git commit -m "Update outputs $(date +%Y-%m)"
           git push
+      - name: Fail if any market failed
+        if: contains(join(steps.*.outcome, ','), 'failure')
+        run: |
+          echo "aemo=${{ steps.aemo.outcome }} jepx=${{ steps.jepx.outcome }} cerc=${{ steps.cerc.outcome }} epias=${{ steps.epias.outcome }} caiso=${{ steps.caiso.outcome }} ercot=${{ steps.ercot.outcome }}"
+          exit 1
