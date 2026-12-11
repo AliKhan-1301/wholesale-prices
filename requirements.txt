@@ -2,3 +2,4 @@ pandas>=2.2
 requests>=2.31
 pytest>=8
 openpyxl>=3.1
+matplotlib  # charts only (docs/make_charts.py)

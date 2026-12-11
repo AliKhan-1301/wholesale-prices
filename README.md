@@ -14,6 +14,25 @@ file.
 | United States (CAISO) | California ISO OASIS | Oct 2023 | ✅ |
 | United States (ERCOT) | ERCOT Public API | 2019 (to be confirmed) | 🟡 built and tested offline; first real run is in GitHub Actions (needs a free ERCOT API account) |
 
+## What the data shows
+
+![Annual average wholesale price by market, 2019-2026](docs/annual_prices.png)
+
+- **2022 was the shock year everywhere with a gas link.** Japan, Türkiye and Australia all peaked in 2022, at
+  3 to 4 times their 2020 level, as LNG and coal prices rose after Russia invaded Ukraine.
+- **Japan has not come back down.** It is the most expensive market here in every year, and prices have risen
+  through 2026: the system price climbed from 10.5 JPY/kWh in February to 28.9 in November, JEPX's highest
+  monthly average since January 2021.
+- **India and California have fallen steadily** since 2023, and California is the cheapest market in the set,
+  with solar pushing spring prices close to zero.
+
+![Monthly wholesale price by market, 2019-2026](docs/monthly_prices.png)
+
+Monthly prices show the one-off spikes that annual averages hide: Japan's January 2021 cold snap
+(€490/MWh) and Australia's June-July 2022 crisis, when AEMO suspended the market (€264/MWh in July). Each
+market's figures are cross-checked against independent published averages in
+[METHODOLOGY.md](METHODOLOGY.md#cross-checks-against-independent-figures). Charts: `python -m docs.make_charts`.
+
 **Why India stops in March 2026.** The India series is built from CERC's monthly market monitoring
 reports, and CERC publishes each one several months after the month it covers. In December 2026 the latest
 report on CERC's site is for March 2026. The series extends automatically as new reports appear.
