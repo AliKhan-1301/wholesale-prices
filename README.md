@@ -9,10 +9,14 @@ file.
 |---|---|---|---|
 | Australia (NEM) | AEMO | 2019 | ✅ |
 | Japan | JEPX | 2019 | ✅ |
-| India | CERC reports on IEX | 2023 | ✅ (published with a lag of several months) |
+| India | CERC reports on IEX | 2023 | ✅ to March 2026 (see below) |
 | Türkiye | EPİAŞ | 2019 | ✅ (needs a free EPİAŞ account) |
 | United States (CAISO) | California ISO OASIS | Oct 2023 | ✅ |
 | United States (ERCOT) | ERCOT Public API | 2019 (to be confirmed) | 🟡 built and tested offline; first real run is in GitHub Actions (needs a free ERCOT API account) |
+
+**Why India stops in March 2026.** The India series is built from CERC's monthly market monitoring
+reports, and CERC publishes each one several months after the month it covers. In December 2026 the latest
+report on CERC's site is for March 2026. The series extends automatically as new reports appear.
 
 ## Outputs (`data/outputs/`)
 

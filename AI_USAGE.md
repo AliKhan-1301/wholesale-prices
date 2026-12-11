@@ -25,7 +25,6 @@ validation rules) or by hand against an independent source. Nothing goes out on 
   the exit code, and the run was briefly reported as finished when it had failed. Runs now use
   `set -o pipefail`, and success is judged from the output files, not the exit message.
 
-<!-- Add your own: one concrete example is worth more than a list of rules. -->
 - **IEX's terms of use.** The AI flagged that IEX limits reuse to personal, non-commercial purposes
   before any India code was written, so the India series is built from CERC's regulator reports instead.
 - **The obvious US source was the wrong one.** The plan said "US (EIA)". Opening EIA's file showed ICE
